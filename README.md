@@ -36,7 +36,12 @@ import fermion
 speech = fermion.load_speech("phonon-nano")
 text, seconds, audio_seconds = speech.transcribe("meeting.m4a")             # beam search, beam size 5 (default)
 text, seconds, audio_seconds = speech.transcribe("meeting.m4a", fast=True)  # greedy decoding
+
+result = speech.transcribe_detailed("meeting.m4a", timestamps=True)         # word timestamps, 0.2.18 or newer
+result.words     # [{'text': 'Hello,', 'start': 0.08, 'end': 0.48}, ...]
 ```
+
+On the command line, `fermion transcribe phonon-nano meeting.m4a --json` returns the same word times.
 
 - Try it in a browser, with nothing to install: [fermionresearch.com/research/phonon-nano](https://www.fermionresearch.com/research/phonon-nano/)
 - Results and model card: [huggingface.co/FermionResearch/Phonon-Nano](https://huggingface.co/FermionResearch/Phonon-Nano)
