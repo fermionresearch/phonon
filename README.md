@@ -8,6 +8,7 @@ from the command line, transcribes the microphone live, and serves an OpenAI-com
 
 | Model | Download | Weights |
 |---|--:|---|
+| **Phonon Nano** (`phonon-nano`), English | 8.4 MB | [huggingface.co/FermionResearch/Phonon-Nano](https://huggingface.co/FermionResearch/Phonon-Nano) |
 | **Phonon-2.5** (`phonon-2.5`), 25 languages | 156 MB | [huggingface.co/FermionResearch/Phonon-2.5](https://huggingface.co/FermionResearch/Phonon-2.5) |
 | **Phonon-2.5 English** (`phonon-2.5-en`) | 158 MB | [huggingface.co/FermionResearch/Phonon-2.5-English](https://huggingface.co/FermionResearch/Phonon-2.5-English) |
 | Phonon-2 (`phonon-2`) | 158 MB | [huggingface.co/FermionResearch/Phonon-2](https://huggingface.co/FermionResearch/Phonon-2) |
@@ -18,6 +19,33 @@ from the command line, transcribes the microphone live, and serves an OpenAI-com
 Phonon-2 for Core ML (Neural Engine): [huggingface.co/FermionResearch/Phonon-2-CoreML](https://huggingface.co/FermionResearch/Phonon-2-CoreML) · [github.com/fermionresearch/phonon-coreml](https://github.com/fermionresearch/phonon-coreml)
 
 Accuracy and speed for each model are on its model page ([fermionresearch.com/models/phonon-2](https://fermionresearch.com/models/phonon-2/) and the model cards above).
+
+## Phonon Nano
+
+Phonon Nano is an 8.4 MB English model that outputs cased, punctuated text. In this release it runs on Apple silicon
+Macs, on the GPU through Metal:
+
+```bash
+pip install -U fermion-research
+fermion transcribe phonon-nano meeting.m4a
+```
+
+```python
+import fermion
+
+speech = fermion.load_speech("phonon-nano")
+text, seconds, audio_seconds = speech.transcribe("meeting.m4a")             # beam search, beam size 5 (default)
+text, seconds, audio_seconds = speech.transcribe("meeting.m4a", fast=True)  # greedy decoding
+```
+
+- Try it in a browser, with nothing to install: [fermionresearch.com/research/phonon-nano](https://www.fermionresearch.com/research/phonon-nano/)
+- Results and model card: [huggingface.co/FermionResearch/Phonon-Nano](https://huggingface.co/FermionResearch/Phonon-Nano)
+- Linux, Windows, Nvidia GPUs, phones and embedded hardware run on the Phonon SDK: [fermionresearch.com/phonon/sdk](https://www.fermionresearch.com/phonon/sdk/)
+
+The containers and the `listen` and `serve` commands below run the Phonon-2.5, Phonon-2 and Phonon-1 models, not Phonon
+Nano. The Phonon Nano weights and engine libraries are under the
+[Fermion Community License 1.0](https://huggingface.co/FermionResearch/Phonon-Nano/blob/main/LICENSE.md): free for
+research, personal use and organisations under US$1M in annual revenue and US$1M in funding.
 
 ## Install
 
