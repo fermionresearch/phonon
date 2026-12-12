@@ -22,8 +22,8 @@ Accuracy and speed for each model are on its model page ([fermionresearch.com/mo
 
 ## Phonon Nano
 
-Phonon Nano is an 8.4 MB English model that outputs cased, punctuated text. In this release it runs on Apple silicon
-Macs, on the GPU through Metal:
+Phonon Nano is an 8.4 MB English model that outputs cased, punctuated text. It is our first pretrain: our own network,
+trained from scratch. In this release it runs on Apple silicon Macs, on the GPU through Metal:
 
 ```bash
 pip install -U fermion-research
